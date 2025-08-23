@@ -1,0 +1,372 @@
+<!-- home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="ppicon.png" />
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PayPal.com</title>
+  <link rel="icon" type="image/png" href="pp.png"/>
+  <style>
+    /* CSS Variables for theming */
+    :root {
+      --color-bg-light: #f5f5f5;
+      --color-bg-dark: #1e1e1e;
+      --color-card-bg-light: #ffffff;
+      --color-card-bg-dark: #2a2a2a;
+      --color-text-light: #111111;
+      --color-text-dark: #f0f0f0;
+      --color-secondary-light: #333333;
+      --color-secondary-dark: #dddddd;
+      --color-primary: #0070ba;
+      --color-primary-dark: #005fa3;
+      --color-notice-bg-light: #fff3cd;
+      --color-notice-border-light: #ffeeba;
+      --color-notice-text-light: #856404;
+      --color-notice-bg-dark: #4a3d24;
+      --color-notice-border-dark: #5e4a2f;
+      --color-notice-text-dark: #f0dca8;
+      --border-radius: 8px;
+      --spacing: 16px;
+      --font-family: Arial, sans-serif;
+      --max-width: 480px;
+      --transition-duration: 0.3s;
+    }
+    /* Light theme by default */
+    body {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: var(--font-family);
+      background-color: var(--color-bg-light);
+      color: var(--color-text-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      transition: background-color var(--transition-duration), color var(--transition-duration);
+    }
+    body.dark {
+      background-color: var(--color-bg-dark);
+      color: var(--color-text-dark);
+    }
+    /* Fade-in animation */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .card {
+      background-color: var(--color-card-bg-light);
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 90%;
+      max-width: var(--max-width);
+      padding: calc(var(--spacing) * 1.5);
+      text-align: center;
+      animation: fadeInUp 0.4s ease-out;
+      transition: background-color var(--transition-duration), color var(--transition-duration);
+    }
+    body.dark .card {
+      background-color: var(--color-card-bg-dark);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    .logo {
+      margin-bottom: var(--spacing);
+    }
+    .logo img {
+      width: 180px;
+      height: auto;
+    }
+    h1 {
+      font-size: 1.5rem;
+      margin-bottom: var(--spacing);
+    }
+    p {
+      font-size: 1rem;
+      margin-bottom: var(--spacing);
+      color: var(--color-secondary-light);
+      transition: color var(--transition-duration);
+    }
+    body.dark p {
+      color: var(--color-secondary-dark);
+    }
+    .notice {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      text-align: left;
+      margin-bottom: var(--spacing);
+      padding: var(--spacing);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: background-color var(--transition-duration), color var(--transition-duration), border-color var(--transition-duration);
+    }
+    .notice.light {
+      background-color: var(--color-notice-bg-light);
+      border: 1px solid var(--color-notice-border-light);
+      color: var(--color-notice-text-light);
+    }
+    .notice.dark {
+      background-color: var(--color-notice-bg-dark);
+      border: 1px solid var(--color-notice-border-dark);
+      color: var(--color-notice-text-dark);
+    }
+    .notice .icon {
+      font-size: 1.2rem;
+      margin-top: 2px;
+    }
+    /* Buttons container */
+    .buttons {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing);
+      margin-top: var(--spacing);
+    }
+    .btn-download {
+      display: inline-block;
+      padding: 12px;
+      font-size: 1rem;
+      color: #fff;
+      background-color: var(--color-primary);
+      border: none;
+      border-radius: 25px;
+      text-decoration: none;
+      text-align: center;
+      transition: background-color var(--transition-duration);
+    }
+    .btn-download:hover {
+      background-color: var(--color-primary-dark);
+    }
+    /* Additional action buttons */
+    .btn-action {
+      display: inline-block;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      color: var(--color-primary);
+      background: none;
+      border: 1px solid var(--color-primary);
+      border-radius: 25px;
+      text-decoration: none;
+      text-align: center;
+      transition: background-color var(--transition-duration), color var(--transition-duration);
+    }
+    .btn-action:hover {
+      background-color: var(--color-primary);
+      color: #fff;
+    }
+    .btn-secondary {
+      display: inline-block;
+      margin-top: var(--spacing);
+      font-size: 0.9rem;
+      color: var(--color-primary);
+      text-decoration: none;
+      transition: color var(--transition-duration);
+    }
+    .btn-secondary:hover {
+      color: var(--color-primary-dark);
+    }
+    footer {
+      margin-top: var(--spacing);
+      font-size: 0.8rem;
+      color: #777;
+    }
+    footer a {
+      color: var(--color-primary);
+      text-decoration: none;
+      margin: 0 4px;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+    /* Dark mode toggle */
+    .theme-toggle {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      color: var(--color-text-light);
+      transition: color var(--transition-duration);
+    }
+    body.dark .theme-toggle {
+      color: var(--color-text-dark);
+    }
+    /* Language selector */
+    .lang-select {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+    }
+    .lang-select select {
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      font-size: 0.9rem;
+    }
+    @media (min-width: 500px) {
+      .buttons {
+        flex-direction: row;
+        justify-content: center;
+      }
+      .buttons .btn-download, .buttons .btn-action {
+        flex: 1;
+        max-width: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Theme toggle button -->
+  <button class="theme-toggle" id="themeToggle" aria-label="Toggle light/dark mode">🌓</button>
+  <!-- Language selector (UI-only) -->
+  <div class="lang-select">
+    <select id="langSelect" aria-label="Select language">
+      <option value="en" selected>English</option>
+      <option value="fr">Français</option>
+      <option value="es">Español</option>
+      <option value="zh">中文</option>
+      <!-- Add more as desired -->
+    </select>
+  </div>
+
+  <div class="card">
+    <div class="logo">
+      <img src="pplogo.webp" alt="PayPal Logo"/>
+    </div>
+    <h1 id="greeting">Welcome</h1>
+    <p id="subtext">For the best experience, please download and open the PayPal app.</p>
+    <div class="notice light" id="noticeBox">
+      <div class="icon">⚠️</div>
+      <div id="noticeText">
+        <!-- Updated later in JS -->
+      </div>
+    </div>
+    <div class="buttons" id="downloadButtons">
+      <!-- Inserted by JS -->
+    </div>
+    <div class="buttons" id="actionButtons" style="margin-top: var(--spacing);">
+      <a href="#" id="checkAccountBtn" class="btn-action">Check Account</a>
+      <a href="#" id="createMeBtn" class="btn-action">Create PayPal.Me Link</a>
+      <a href="#" id="supportBtn" class="btn-action">Contact Support</a>
+    </div>
+    <a href="https://www.paypal.com" target="_blank" class="btn-secondary">
+      Go to PayPal Website
+    </a>
+    <footer>
+      <p>
+        <a href="https://www.paypal.com/terms" target="_blank">Terms</a> |
+        <a href="https://www.paypal.com/privacy" target="_blank">Privacy</a> |
+        <a href="https://www.paypal.com/contact" target="_blank">Contact</a>
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // Theme toggle logic
+    const bodyEl = document.body;
+    const themeToggleBtn = document.getElementById('themeToggle');
+    function setTheme(isDark) {
+      if (isDark) {
+        bodyEl.classList.add('dark');
+        document.querySelector('.notice').classList.replace('light', 'dark');
+      } else {
+        bodyEl.classList.remove('dark');
+        document.querySelector('.notice').classList.replace('dark', 'light');
+      }
+      localStorage.setItem('paypal-theme-dark', isDark ? '1' : '0');
+    }
+    // Initialize theme from localStorage or system preference
+    (function() {
+      const saved = localStorage.getItem('paypal-theme-dark');
+      if (saved === '1') setTheme(true);
+      else if (saved === '0') setTheme(false);
+      else {
+        // Use system preference
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        setTheme(prefersDark);
+      }
+    })();
+    themeToggleBtn.addEventListener('click', () => {
+      setTheme(!bodyEl.classList.contains('dark'));
+    });
+
+    // Language selector (UI-only; no actual localization)
+    document.getElementById('langSelect').addEventListener('change', (e) => {
+      const lang = e.target.value;
+      console.log('Language selected:', lang);
+      // In a real app, you'd load localized strings here.
+      // For now, just log the choice.
+    });
+
+    // Utility: get query param
+    function getParam(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name) || '';
+    }
+    // Greet user
+    (function() {
+      const userParam = decodeURIComponent(getParam('user') || '').trim();
+      const greetingEl = document.getElementById('greeting');
+      if (userParam) {
+        greetingEl.textContent = `Hello, ${userParam}`;
+      } else {
+        greetingEl.textContent = 'Welcome to PayPal';
+      }
+    })();
+
+    // Set notice text
+    (function() {
+      const noticeTextEl = document.getElementById('noticeText');
+      // We assume this account cannot receive payment requests
+      // You can customize further if you have dynamic data.
+      noticeTextEl.innerHTML = `<strong>Notice:</strong> You cannot send any payment requests or receive payments to or from <strong>Hannah-Gilbreathe</strong>'s PayPal account at the moment.`;
+    })();
+
+    // Download buttons logic
+    (function() {
+      const container = document.getElementById('downloadButtons');
+      const ua = navigator.userAgent || navigator.vendor || window.opera;
+      const appStoreURL = 'https://apps.apple.com/app/paypal/id283646709';
+      const playStoreURL = 'https://play.google.com/store/apps/details?id=com.paypal.android.p2pmobile';
+
+      function createButton(text, url) {
+        const a = document.createElement('a');
+        a.href = url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.className = 'btn-download';
+        a.textContent = text;
+        return a;
+      }
+
+      if (/iPhone|iPad|iPod/i.test(ua)) {
+        container.appendChild(createButton('Download on the App Store', appStoreURL));
+      } else if (/Android/i.test(ua)) {
+        container.appendChild(createButton('Get it on Google Play', playStoreURL));
+      } else {
+        // Desktop or unknown: show both
+        container.appendChild(createButton('Download on the App Store', appStoreURL));
+        container.appendChild(createButton('Get it on Google Play', playStoreURL));
+      }
+    })();
+
+    // Action buttons: placeholder behaviors
+    document.getElementById('checkAccountBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      alert('Feature not available: Account overview is accessible via the PayPal app or website.');
+    });
+    document.getElementById('createMeBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      // In a real app, redirect to PayPal.Me creation page
+      alert('To create a PayPal.Me link, please visit PayPal website or app.');
+    });
+    document.getElementById('supportBtn').addEventListener('click', (e) => {
+      e.preventDefault();
+      // Open PayPal support in a new tab
+      window.open('https://www.paypal.com/us/smarthelp/home', '_blank');
+    });
+  </script>
+</body>
+</html>
