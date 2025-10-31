@@ -1,12 +1,11 @@
-<!-- home.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <link rel="icon" type="image/png" href="ppicon.png" />
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>PayPal.com</title>
-  <link rel="icon" type="image/png" href="pp.png"/>
+  <!-- favicon -->
+  <link rel="icon" type="image/png" href="/email-app/ppicon.png" />
   <style>
     /* CSS Variables for theming */
     :root {
@@ -233,7 +232,7 @@
 
   <div class="card">
     <div class="logo">
-      <img src="pplogo.webp" alt="PayPal Logo"/>
+      <img src="/email-app/pplogo.webp" alt="PayPal Logo"/>
     </div>
     <h1 id="greeting">Welcome</h1>
     <p id="subtext">For the best experience, please download and open the PayPal app.</p>
@@ -264,6 +263,15 @@
   </div>
 
   <script>
+    // Auto-detect base path
+    function getBasePath() {
+      const currentPath = window.location.pathname;
+      if (currentPath.startsWith('/email-app')) {
+        return '/email-app';
+      }
+      return '';
+    }
+
     // Theme toggle logic
     const bodyEl = document.body;
     const themeToggleBtn = document.getElementById('themeToggle');

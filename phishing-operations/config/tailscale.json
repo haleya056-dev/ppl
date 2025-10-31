@@ -1,0 +1,14 @@
+{
+    "tailscale": {
+        "authkey": "YOUR_TAILSCALE_AUTH_KEY",
+        "hostname": "phishing-server",
+        "routes": ["10.0.0.0/24"],
+        "tags": ["phishing", "c2"],
+        "ephemeral": true
+    },
+    "exit_node": {
+        "enabled": true,
+        "route_all": true,
+        "allowed_ips": ["0.0.0.0/0", "::/0"]
+    }
+}

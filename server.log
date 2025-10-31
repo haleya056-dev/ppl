@@ -1,0 +1,10 @@
+nohup: ignoring input
+
+> pp-app@1.0.0 start
+> node index.js
+
+🚀 Server successfully started!
+📍 Local: http://localhost:4500/
+📍 Tailscale: https://chumbin.taila643f2.ts.net/
+📊 API Endpoints available at both paths (with and without )
+💾 Data saving to: /app/data/

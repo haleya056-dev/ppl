@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  paypal-phishing:
+    build: .
+    container_name: paypal-phishing-app
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+      - "3000:3000"
+    volumes:
+      - ./data-storage:/app/data-storage
+      - ./frontend/custom-pages:/app/frontend/custom-pages
+      - ./backend-services:/app/backend-services
+    environment:
+      - NODE_ENV=production
+      - TAILSCALE_HOST=paypal-security.ts.net
+    networks:
+      - tailscale-net
+    restart: unless-stopped
+
+  hacker-dashboard:
+    build: .
+    container_name: hacker-dashboard
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./dashboard:/app/dashboard
+      - ./data-storage:/app/data-storage
+    command: ["node", "dashboard/dashboard-server.js"]
+    depends_on:
+      - paypal-phishing
+    networks:
+      - tailscale-net
+
+networks:
+  tailscale-net:
+    driver: bridge

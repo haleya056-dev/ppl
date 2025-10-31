@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Victim Activity Timeline</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vis-timeline@7.5.1/styles/vis-timeline-graph2d.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/vis-timeline@7.5.1/standalone/umd/vis-timeline-graph2d.min.js"></script>
+</head>
+<body>
+    <div id="timeline"></div>
+    <script>
+        const container = document.getElementById('timeline');
+        
+        // Configuration
+        const options = {
+            width: '100%',
+            height: '600px',
+            stack: true,
+            showMajorLabels: true,
+            showCurrentTime: true,
+            zoomMin: 1000 * 60 * 60, // 1 hour
+            zoomMax: 1000 * 60 * 60 * 24 * 31, // 31 days
+        };
+
+        // Create Timeline
+        const timeline = new vis.Timeline(container, [], options);
+
+        // Load victim data
+        async function loadVictimData() {
+            const response = await fetch('/api/victim-timeline');
+            const data = await response.json();
+            
+            const items = data.map(event => ({
+                id: event.id,
+                content: event.action,
+                start: event.timestamp,
+                type: 'point',
+                title: `${event.action}\n${event.details}`
+            }));
+
+            timeline.setItems(items);
+        }
+
+        // Initial load
+        loadVictimData();
+
+        // Refresh every minute
+        setInterval(loadVictimData, 60000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+{
+  "metadata": {
+    "last_updated": "2024-01-15T10:30:00.000Z",
+    "total_victims": 47,
+    "active_victims": 23,
+    "high_value_victims": 8
+  },
+  "victims": {
+    "v_1705314600000_a1b2c3d4": {
+      "victim_id": "v_1705314600000_a1b2c3d4",
+      "hostname": "DESKTOP-ABC123",
+      "username": "john.doe",
+      "ip_address": "192.168.1.100",
+      "mac_address": "00:1B:44:11:3A:B7",
+      "os": "Windows 11 Pro",
+      "architecture": "x64",
+      "antivirus": "Windows Defender",
+      "risk_score": 0.85,
+      "status": "active",
+      "first_seen": "2024-01-15T08:30:00.000Z",
+      "last_seen": "2024-01-15T10:29:45.000Z",
+      "data_collected": {
+        "credentials": 12,
+        "sessions": 5,
+        "screenshots": 8,
+        "files": 23,
+        "keystrokes": 1450
+      },
+      "geolocation": {
+        "country": "United States",
+        "region": "California",
+        "city": "San Francisco",
+        "latitude": 37.7749,
+        "longitude": -122.4194,
+        "isp": "Comcast Cable"
+      },
+      "network_info": {
+        "local_ips": ["192.168.1.100", "192.168.1.101"],
+        "gateway": "192.168.1.1",
+        "dns_servers": ["8.8.8.8", "1.1.1.1"],
+        "network_type": "private"
+      },
+      "system_details": {
+        "processor": "Intel Core i7-12700K",
+        "memory": "32 GB",
+        "storage": "1 TB SSD",
+        "gpu": "NVIDIA RTX 3080"
+      },
+      "behavioral_analysis": {
+        "online_pattern": "business_hours",
+        "typing_speed": "fast",
+        "application_usage": ["chrome", "outlook", "slack", "teams"],
+        "suspicious_activity": false
+      },
+      "tags": ["high_value", "corporate", "us_based"]
+    },
+    "v_1705314700000_e5f6g7h8": {
+      "victim_id": "v_1705314700000_e5f6g7h8",
+      "hostname": "MBP-Jane-Smith",
+      "username": "jane.smith",
+      "ip_address": "10.0.0.50",
+      "mac_address": "A8:66:7F:12:34:56",
+      "os": "macOS Ventura 13.2",
+      "architecture": "arm64",
+      "antivirus": "None",
+      "risk_score": 0.72,
+      "status": "active",
+      "first_seen": "2024-01-15T09:15:00.000Z",
+      "last_seen": "2024-01-15T10:28:30.000Z",
+      "data_collected": {
+        "credentials": 8,
+        "sessions": 3,
+        "screenshots": 5,
+        "files": 15,
+        "keystrokes": 890
+      },
+      "geolocation": {
+        "country": "United Kingdom",
+        "region": "England",
+        "city": "London",
+        "latitude": 51.5074,
+        "longitude": -0.1278,
+        "isp": "British Telecom"
+      },
+      "tags": ["medium_value", "apple_user", "europe"]
+    }
+  },
+  "analytics": {
+    "geographic_distribution": {
+      "United States": 15,
+      "United Kingdom": 8,
+      "Germany": 6,
+      "Canada": 5,
+      "Australia": 4,
+      "Other": 9
+    },
+    "os_distribution": {
+      "Windows": 28,
+      "macOS": 12,
+      "Linux": 5,
+      "iOS": 2
+    },
+    "risk_distribution": {
+      "high": 8,
+      "medium": 12,
+      "low": 27
+    },
+    "online_trends": {
+      "peak_hours": [9, 10, 14, 15],
+      "average_session_length": "2.5 hours",
+      "most_active_days": ["Monday", "Tuesday", "Wednesday"]
+    }
+  }
+}

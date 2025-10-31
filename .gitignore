@@ -1,0 +1,10 @@
+data/
+logs/
+config/secrets/
+*.key
+*.pem
+*.env
+node_modules/
+__pycache__/
+.DS_Store
+.vscode/

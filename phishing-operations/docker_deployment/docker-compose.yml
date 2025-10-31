@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  phishing-platform:
+    build:
+      context: ..
+      dockerfile: phishing-operations/docker_deployment/Dockerfile
+    container_name: phishing-platform
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"  # WebSocket Server
+      - "3000:3000"  # Dashboard
+      - "3333:3333"  # BeEF
+      - "5000:5000"  # SocialFish
+    volumes:
+      - ../data:/app/data
+      - ../logs:/app/logs
+      - ../frontend:/app/frontend
+      - ../backend:/app/backend
+      - ../hacker-dashboard:/app/hacker-dashboard
+    environment:
+      - NODE_ENV=production
+      - WEBSOCKET_PORT=8080
+      - DASHBOARD_PORT=3000
+      - BEEF_PORT=3333
+      - SOCIALFISH_PORT=5000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    networks:
+      - phishing-net
+
+networks:
+  phishing-net:
+    driver: bridge

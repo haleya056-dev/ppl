@@ -1,0 +1,133 @@
+{
+    "socialfish_enhanced": {
+        "version": "2.4.0-advanced",
+        "base_repository": "UndeadSec/SocialFish",
+        "enhancements": {
+            "stealth_mode": true,
+            "advanced_tracking": true,
+            "behavioral_analytics": true,
+            "real_time_exfiltration": true,
+            "multi_stage_phishing": true
+        },
+        "integration": {
+            "beef_hook": "/beef/hook/advanced.js",
+            "webrtc_capture": "/webrtc-screen-capture/advanced-capture.js",
+            "html2canvas_backup": "/screenshot-backup/html2canvas.min.js"
+        },
+        "campaign": {
+            "name": "PayPal_Security_Update_2024_Enhanced",
+            "target_audience": "global_paypal_users",
+            "social_engineering": {
+                "urgency_level": "high",
+                "authority_impersonation": "paypal_security_team",
+                "psychological_triggers": ["fear", "urgency", "trust", "security"],
+                "multi_stage_escalation": true
+            }
+        },
+        "templates": {
+            "paypal_enhanced": {
+                "login_page": {
+                    "url": "/login",
+                    "method": "multi_stage_post",
+                    "stages": ["email", "password", "verification", "security_check"],
+                    "credential_fields": ["email", "password", "phone", "security_answers"],
+                    "additional_data": ["user_agent", "ip_address", "geolocation", "device_fingerprint", "behavioral_biometrics"]
+                },
+                "verification_page": {
+                    "url": "/security-verify",
+                    "triggers": ["suspicious_activity", "new_device", "password_change", "high_value_account"],
+                    "capture_methods": ["webrtc_screenshot", "device_info", "behavioral_biometrics", "audio_capture"]
+                }
+            }
+        },
+        "data_capture": {
+            "credentials": {
+                "storage": "encrypted_real_time",
+                "validation": "advanced_analysis",
+                "enrichment": "maximal_context",
+                "auto_exploitation": true
+            },
+            "sessions": {
+                "cookie_domains": [".paypal.com", ".paypalobjects.com", ".paypal-inc.com"],
+                "validation_interval": 900,
+                "auto_refresh": true,
+                "hijacking_attempts": true
+            },
+            "fingerprinting": {
+                "canvas": true,
+                "webgl": true,
+                "audio_context": true,
+                "font_detection": true,
+                "screen_analysis": true,
+                "hardware_concurrency": true,
+                "device_memory": true,
+                "battery_status": true,
+                "network_info": true
+            },
+            "surveillance": {
+                "screenshots": true,
+                "keystrokes": true,
+                "clipboard": true,
+                "microphone": false,
+                "camera": false
+            }
+        },
+        "evasion": {
+            "waf_bypass": {
+                "enabled": true,
+                "techniques": ["unicode_normalization", "parameter_pollution", "case_variation", "encoding_obfuscation"]
+            },
+            "bot_protection": {
+                "enabled": true,
+                "human_emulation": true,
+                "mouse_movement": true,
+                "typing_patterns": true,
+                "scroll_behavior": true
+            },
+            "analysis_evasion": {
+                "debugger_detection": true,
+                "sandbox_detection": true,
+                "vm_detection": true,
+                "automation_detection": true
+            }
+        },
+        "beef_integration": {
+            "enabled": true,
+            "hook_url": "/beef/hook/advanced.js",
+            "auto_exploit": true,
+            "modules": [
+                "browser_exploitation",
+                "persistence_mechanisms",
+                "network_reconnaissance",
+                "credential_harvesting"
+            ]
+        },
+        "webrtc_integration": {
+            "enabled": true,
+            "screen_capture": true,
+            "fallback_method": "html2canvas",
+            "capture_interval": 5000,
+            "motion_detection": true
+        },
+        "security": {
+            "rate_limiting": {
+                "enabled": true,
+                "requests_per_minute": 120,
+                "burst_protection": true,
+                "ip_rotation": true
+            },
+            "access_control": {
+                "ip_whitelist": [],
+                "ip_blacklist": ["8.8.8.8", "1.1.1.1", "208.67.222.222"],
+                "country_block": ["cn", "ru", "ir", "kp", "sy"],
+                "asn_block": ["google", "cloudflare", "akamai"]
+            },
+            "encryption": {
+                "enabled": true,
+                "algorithm": "aes-256-gcm",
+                "key_rotation": 86400,
+                "end_to_end": true
+            }
+        }
+    }
+}
